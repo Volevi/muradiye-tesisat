@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muradiye Tesisat – Yunusemre, Manisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface2: #1e1e1e;
+    --red: #e63946;
+    --red-dark: #c1121f;
+    --red-glow: rgba(230,57,70,0.15);
+    --white: #ffffff;
+    --mid: rgba(255,255,255,0.5);
+    --dim: rgba(255,255,255,0.22);
+    --border: rgba(255,255,255,0.07);
+    --wa: #25D366;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 58px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    background: rgba(14,14,14,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .logo span { color: var(--red); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--white); }
+
+  .nav-wa {
+    display: flex !important;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--wa) !important;
+    color: white !important;
+    padding: 0.45rem 1.1rem !important;
+    border-radius: 3px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    transition: all 0.2s !important;
+  }
+
+  .nav-wa:hover {
+    background: #20c45e !important;
+    transform: translateY(-1px) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-left: 5%;
+    padding-right: 5%;
+    padding-bottom: 0;
+  }
+
+  /* diagonal red slice */
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -5%;
+    width: 42%;
+    height: 100%;
+    background: var(--red);
+    clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+    z-index: 0;
+    opacity: 0.06;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .perfect-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--red);
+    color: white;
+    padding: 0.35rem 1rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  .location-tag {
+    font-size: 0.75rem;
+    color: var(--mid);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4.5rem, 12vw, 11rem);
+    line-height: 0.88;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+
+  .hero h1 .red { color: var(--red); }
+
+  .hero-sub {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+    letter-spacing: 0.06em;
+    color: var(--dim);
+    margin-bottom: 2.5rem;
+    line-height: 1;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-desc {
+    font-size: 0.93rem;
+    color: var(--mid);
+    line-height: 1.75;
+    max-width: 380px;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--wa);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+    white-space: nowrap;
+  }
+
+  .btn-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37,211,102,0.42);
+  }
+
+  .btn-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: rgba(255,255,255,0.65);
+    padding: 0.9rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.92rem;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-call:hover {
+    border-color: rgba(255,255,255,0.25);
+    color: white;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    margin-top: 5rem;
+  }
+
+  .sbar {
+    padding: 2rem 1.5rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .sbar:last-child { border-right: none; }
+  .sbar:hover { background: rgba(255,255,255,0.02); }
+
+  .sbar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .sbar:hover::before { transform: scaleX(1); }
+
+  .sbar-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.6rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .sbar-num .accent { color: var(--red); }
+
+  .sbar-label {
+    font-size: 0.72rem;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .sbar-sub {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.25);
+    margin-top: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .green-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: blink 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  /* ── SECTIONS ── */
+  .section { padding: 7rem 5%; }
+
+  .sec-eyebrow {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 0.92;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .sec-sub {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.75;
+    max-width: 480px;
+    font-weight: 300;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--surface); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .svc {
+    background: var(--surface);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .svc:hover { background: #1a1a1a; }
+
+  .svc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .svc-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.05);
+    line-height: 1;
+  }
+
+  .svc-icon { font-size: 2rem; }
+
+  .svc h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  .svc p {
+    font-size: 0.83rem;
+    color: var(--mid);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── HOURS ── */
+  .hours-section {
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .hours-left {
+    padding: 6rem 5%;
+    background: var(--red);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hours-left::before {
+    content: 'AÇIK';
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(0,0,0,0.12);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: 0.04em;
+  }
+
+  .hours-left .sec-eyebrow { color: rgba(255,255,255,0.65); }
+  .hours-left .sec-title { color: white; }
+  .hours-left .sec-sub { color: rgba(255,255,255,0.7); margin-bottom: 2rem; }
+
+  .hours-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: white;
+    color: var(--red-dark);
+    padding: 0.85rem 1.8rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hours-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  .hours-right {
+    padding: 4rem 5%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hours-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .hrow:last-child { border-bottom: none; }
+
+  .day { color: var(--mid); font-weight: 400; }
+
+  .hrow.today .day { color: white; font-weight: 600; }
+
+  .hrow.closed .day, .hrow.closed .time { color: rgba(255,255,255,0.2); }
+
+  .time { color: white; font-weight: 500; font-size: 0.83rem; }
+
+  .today-pill {
+    background: var(--red);
+    color: white;
+    font-size: 0.6rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 2px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--surface); }
+
+  .reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .score-panel {
+    background: var(--red);
+    padding: 2.5rem;
+    border-radius: 4px;
+    text-align: center;
+    position: sticky;
+    top: 80px;
+  }
+
+  .score-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 7rem;
+    color: white;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .score-stars { color: #ffd166; font-size: 1.3rem; letter-spacing: 0.12em; margin-bottom: 0.5rem; }
+  .score-count { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-bottom: 2rem; }
+
+  .perfect-label {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.8rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+
+  .bars { text-align: left; }
+
+  .brow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .btrack {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .bfill { height: 100%; background: white; border-radius: 10px; }
+
+  .reviews-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .rev {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .rev:hover {
+    border-color: rgba(230,57,70,0.2);
+    transform: translateX(4px);
+  }
+
+  .rev-stars { color: #fbbf24; font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+
+  .rev-text {
+    font-size: 0.88rem;
+    color: var(--mid);
+    line-height: 1.72;
+    font-weight: 300;
+    margin-bottom: 1.3rem;
+  }
+
+  .rev-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .rev-av {
+    width: 34px; height: 34px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--red-dark), var(--red));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .rev-name { font-weight: 600; font-size: 0.85rem; color: white; }
+  .rev-date { font-size: 0.72rem; color: var(--dim); }
+
+  .guide-badge {
+    margin-left: auto;
+    font-size: 0.63rem;
+    color: var(--red);
+    background: rgba(230,57,70,0.1);
+    border: 1px solid rgba(230,57,70,0.2);
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* ── UGUR ── */
+  .ugur-section {
+    background: var(--bg);
+    padding: 7rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .ugur-left .sec-eyebrow { color: var(--red); }
+
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+    margin-top: 2.5rem;
+  }
+
+  .feat-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .feat-ico {
+    width: 38px; height: 38px;
+    background: rgba(230,57,70,0.08);
+    border: 1px solid rgba(230,57,70,0.18);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .feat-item h4 {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    margin-bottom: 0.2rem;
+  }
+
+  .feat-item p {
+    font-size: 0.8rem;
+    color: var(--mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .ugur-right {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ugur-right::before {
+    content: '"';
+    position: absolute;
+    top: -1rem;
+    right: 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(230,57,70,0.06);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 1rem;
+  }
+
+  .quote-text {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .quote-by {
+    font-size: 0.78rem;
+    color: var(--dim);
+    margin-bottom: 2rem;
+  }
+
+  .price-highlight {
+    background: rgba(230,57,70,0.08);
+    border: 1px solid rgba(230,57,70,0.18);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .ph-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 0.5rem;
+  }
+
+  .ph-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.04em;
+    color: white;
+    line-height: 1.1;
+  }
+
+  .ph-sub {
+    font-size: 0.75rem;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--red);
+    padding: 8rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: 'UĞUR USTA';
+    position: absolute;
+    bottom: -2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 14rem);
+    color: rgba(0,0,0,0.08);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 0.04em;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: white;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+
+  .cta-section p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+    max-width: 420px;
+    margin: 0 auto 3rem;
+    line-height: 1.75;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .cta-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: white;
+    color: var(--red-dark);
+    padding: 1rem 2.2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .cta-wa:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+
+  .cta-call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(0,0,0,0.15);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 3px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    transition: all 0.2s;
+  }
+
+  .cta-call:hover {
+    background: rgba(0,0,0,0.25);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--border);
+    padding: 4rem 5% 2rem;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .f-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: white;
+    margin-bottom: 0.8rem;
+  }
+
+  .f-logo span { color: var(--red); }
+
+  .f-desc {
+    font-size: 0.82rem;
+    color: var(--dim);
+    line-height: 1.65;
+    max-width: 260px;
+  }
+
+  .f-col h5 {
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .f-col a, .f-col p {
+    display: block;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 0.83rem;
+    margin-bottom: 0.55rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .f-col a:hover { color: rgba(255,255,255,0.85); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dim);
+    font-size: 0.74rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── FLOAT WA ── */
+  .float-wa {
+    position: fixed;
+    bottom: 1.8rem; right: 1.8rem;
+    z-index: 200;
+    width: 56px; height: 56px;
+    background: var(--wa);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 22px rgba(37,211,102,0.42);
+    transition: all 0.2s;
+    animation: pop 0.5s 2s ease both;
+  }
+
+  .float-wa:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 8px 34px rgba(37,211,102,0.52);
+  }
+
+  .float-wa svg { width: 26px; height: 26px; fill: white; }
+
+  .float-wa::before {
+    content: 'WhatsApp\'tan Yaz';
+    position: absolute;
+    right: 64px;
+    background: #111;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+    border: 1px solid var(--border);
+  }
+
+  .float-wa:hover::before { opacity: 1; }
+
+  @keyframes pop {
+    0% { opacity:0; transform:scale(0.4); }
+    70% { transform:scale(1.12); }
+    100% { opacity:1; transform:scale(1); }
+  }
+
+  hr { border: none; border-top: 1px solid var(--border); margin: 0 5%; }
+
+  /* ══════════════════════════════════
+     RESPONSIVE — TABLET (≤900px)
+  ══════════════════════════════════ */
+  @media (max-width: 900px) {
+    nav ul { display: none; }
+
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .sbar:nth-child(2) { border-right: none; }
+    .sbar:nth-child(3) { border-top: 1px solid var(--border); }
+
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .hours-section { grid-template-columns: 1fr; }
+    .hours-right { padding: 3rem 5%; }
+    .reviews-layout { grid-template-columns: 1fr; }
+    .score-panel { position: static; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; text-align: left; padding: 2rem; }
+    .score-big { font-size: 4rem; margin-bottom: 0; }
+    .ugur-section { grid-template-columns: 1fr; gap: 3rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ══════════════════════════════════
+     RESPONSIVE — MOBILE (≤600px)
+  ══════════════════════════════════ */
+  @media (max-width: 600px) {
+    /* NAV */
+    nav { padding: 0 4%; }
+    .logo { font-size: 1.2rem; }
+
+    /* HERO */
+    .hero {
+      padding-left: 5%; padding-right: 5%;
+      padding-top: 70px; padding-bottom: 0;
+      min-height: auto;
+    }
+
+    .hero-content { max-width: 100%; }
+    .hero-eyebrow { margin-bottom: 1.5rem; }
+    .perfect-badge { font-size: 0.65rem; padding: 0.3rem 0.8rem; }
+
+    .hero h1 {
+      font-size: clamp(3.8rem, 18vw, 6rem);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-sub { font-size: clamp(1.4rem, 6vw, 2.2rem); margin-bottom: 2rem; }
+
+    .hero-row {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-desc { font-size: 0.88rem; max-width: 100%; }
+
+    .hero-actions {
+      flex-direction: column;
+      gap: 0.7rem;
+      width: 100%;
+    }
+
+    .hero-actions a {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+      margin-top: 3rem;
+    }
+
+    .sbar {
+      padding: 1.3rem 1rem;
+    }
+
+    .sbar:nth-child(2) { border-right: none; }
+    .sbar:nth-child(3) {
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .sbar:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+
+    .sbar-num { font-size: 2rem; }
+    .sbar-label { font-size: 0.62rem; }
+
+    /* SECTIONS */
+    .section { padding: 4rem 5%; }
+    hr { margin: 0 5%; }
+
+    /* SERVICES */
+    .services-grid { grid-template-columns: 1fr; gap: 1px; }
+    .svc { padding: 1.5rem; }
+    .svc-num { font-size: 2rem; }
+
+    /* HOURS */
+    .hours-section { grid-template-columns: 1fr; }
+    .hours-left { padding: 3.5rem 5%; }
+    .hours-right { padding: 3rem 5%; }
+    .hours-left::before { font-size: 6rem; bottom: -0.5rem; }
+
+    /* REVIEWS */
+    .reviews-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .score-panel {
+      position: static;
+      padding: 1.8rem;
+      text-align: center;
+      display: block;
+    }
+    .score-big { font-size: 5rem; }
+
+    /* UGUR */
+    .ugur-section {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      padding: 4rem 5%;
+    }
+
+    /* CTA */
+    .cta-section { padding: 5rem 5%; }
+    .cta-section h2 { font-size: clamp(2.5rem, 12vw, 4rem); }
+    .cta-btns {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.7rem;
+    }
+    .cta-btns a { justify-content: center; }
+
+    /* FOOTER */
+    footer { padding: 3rem 5% 2rem; }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+
+    /* FLOAT WA */
+    .float-wa { width: 52px; height: 52px; bottom: 1.2rem; right: 1.2rem; }
+    .float-wa::before { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 3.2rem; }
+    .sbar-num { font-size: 1.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">MURADİYE <span>TESİSAT</span></div>
+  <ul>
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#saatler">Saatler</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li>
+      <a href="https://wa.me/905532260820?text=Merhaba%2C%20tesisat%20konusunda%20bilgi%20almak%20istiyorum." target="_blank" class="nav-wa">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="perfect-badge">★ Mükemmel Puan</span>
+      <span class="location-tag">📍 Yunusemre · Manisa</span>
+    </div>
+
+    <h1>UĞUR<br><span class="red">USTA</span></h1>
+    <div class="hero-sub">Muradiye Tesisat — Manisa</div>
+
+    <div class="hero-row">
+      <p class="hero-desc">Manisa Yunusemre'nin güvenilir tesisatçısı. Uğur Usta, lafı uzatmadan, çözüm odaklı ve dürüst fiyatıyla her tesisat sorununu kısa sürede çözer.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/905532260820?text=Merhaba%20Muradiyet%20Tesisat%2C%20tesisat%20konusunda%20yard%C4%B1m%20almak%20istiyorum." target="_blank" class="btn-wa">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp'tan Yaz
+        </a>
+        <a href="tel:+905532260820" class="btn-call">📞 +90 553 226 08 20</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="sbar">
+      <div class="sbar-num">5<span class="accent">.0</span></div>
+      <div class="sbar-label">Google Puanı</div>
+      <div class="sbar-sub"><span class="green-dot"></span> Mükemmel</div>
+    </div>
+    <div class="sbar">
+      <div class="sbar-num">10<span class="accent">+</span></div>
+      <div class="sbar-label">Google Yorumu</div>
+    </div>
+    <div class="sbar">
+      <div class="sbar-num">Pzt<span class="accent">–</span>Cmt</div>
+      <div class="sbar-label">Çalışma Günleri</div>
+      <div class="sbar-sub"><span class="green-dot"></span> Şu an Açık</div>
+    </div>
+    <div class="sbar">
+      <div class="sbar-num">09<span class="accent">–</span>21</div>
+      <div class="sbar-label">Çalışma Saatleri</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="hizmetler">
+  <div class="sec-eyebrow">Hizmetler</div>
+  <div class="sec-title">NE YAPABİLİRİZ?</div>
+  <p class="sec-sub">Su kaçağından gömme rezervuara, kombi bakımından banyo yenilemesine — her tesisat sorununda Uğur Usta yanınızda.</p>
+
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">01</div>
+        <span class="svc-icon">💧</span>
+      </div>
+      <h3>Su Kaçağı Tespiti</h3>
+      <p>Yıllarca çözülemeyen su kaçaklarını baktığı gibi anlayıp kısa sürede gideriyor. Tahribatsız tespit.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">02</div>
+        <span class="svc-icon">🚿</span>
+      </div>
+      <h3>Banyo Tesisatı</h3>
+      <p>Duşakabin, küvet, lavabo montajı. Sıfır kurulum veya yenileme projelerinde eksiksiz uygulama.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">03</div>
+        <span class="svc-icon">🚽</span>
+      </div>
+      <h3>Klozet & Rezervuar</h3>
+      <p>Gömme ve klasik rezervuar montaj, tamir ve değişimi. Hızlı ve garantili çözüm.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">04</div>
+        <span class="svc-icon">🔧</span>
+      </div>
+      <h3>Armatür & Boru</h3>
+      <p>Musluk, batarya, kartuş değişimi ve boru onarımı. Uzun ömürlü kaliteli malzeme kullanımı.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">05</div>
+        <span class="svc-icon">🔥</span>
+      </div>
+      <h3>Kombi & Kalorifer</h3>
+      <p>Kombi bakım ve onarım. Kalorifer sistemi kurulum ve yenileme. Tüm marka ve modeller.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-top">
+        <div class="svc-num">06</div>
+        <span class="svc-icon">🍳</span>
+      </div>
+      <h3>Mutfak Tesisatı</h3>
+      <p>Evye, musluk, bulaşık makinesi bağlantısı. Mutfak tadilat projelerinde tam tesisat desteği.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- HOURS -->
+<section class="hours-section" id="saatler">
+  <div class="hours-left">
+    <div class="sec-eyebrow">Çalışma Saatleri</div>
+    <div class="sec-title">HAFTANIN 6 GÜNÜ HİZMETİNİZDEYİZ</div>
+    <p class="sec-sub">Pazar hariç her gün 09:00 – 21:00 arası. Randevu için WhatsApp'tan ulaşın.</p>
+    <a href="https://wa.me/905532260820?text=Merhaba%2C%20randevu%20almak%20istiyorum." target="_blank" class="hours-wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Randevu Al
+    </a>
+  </div>
+
+  <div class="hours-right">
+    <div class="hours-table">
+      <div class="hrow"><span class="day">Pazartesi</span><span class="time">09:00 – 21:00</span></div>
+      <div class="hrow"><span class="day">Salı</span><span class="time">09:00 – 21:00</span></div>
+      <div class="hrow today"><span class="day">Çarşamba</span><span class="time">09:00 – 21:00</span><span class="today-pill">Bugün</span></div>
+      <div class="hrow"><span class="day">Perşembe</span><span class="time">09:00 – 21:00</span></div>
+      <div class="hrow"><span class="day">Cuma</span><span class="time">09:00 – 21:00</span></div>
+      <div class="hrow"><span class="day">Cumartesi</span><span class="time">09:00 – 21:00</span></div>
+      <div class="hrow closed"><span class="day">Pazar</span><span class="time">Kapalı</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="yorumlar">
+  <div class="sec-eyebrow">Müşteri Yorumları</div>
+  <div class="sec-title">MÜKEMMEL PUAN,<br>GERÇEK YORUMLAR</div>
+  <p class="sec-sub">10 Google yorumunda 5.0 tam puan. Manisa'nın güvendiği tesisat ustası.</p>
+
+  <div class="reviews-layout">
+    <div class="score-panel">
+      <div class="score-big">5.0</div>
+      <div class="score-stars">★★★★★</div>
+      <div class="score-count">10 Google yorumu</div>
+      <span class="perfect-label">Mükemmel Puan</span>
+      <div class="bars">
+        <div class="brow"><span>5★</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span>100%</span></div>
+        <div class="brow"><span>4★</span><div class="btrack"><div class="bfill" style="width:0%"></div></div><span>0%</span></div>
+        <div class="brow"><span>3★</span><div class="btrack"><div class="bfill" style="width:0%"></div></div><span>0%</span></div>
+        <div class="brow"><span>2★</span><div class="btrack"><div class="bfill" style="width:0%"></div></div><span>0%</span></div>
+        <div class="brow"><span>1★</span><div class="btrack"><div class="bfill" style="width:0%"></div></div><span>0%</span></div>
+      </div>
+    </div>
+
+    <div class="reviews-list">
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Lafı uzatmayan, derdi para olmayan, işini iyi yapan birini arıyorsanız kesinlikle tavsiye. 1 senedir uğraşıyorum, mutfakta sorunu bulamadılar ama bu abi baktığı gibi anladı. Direk çözüm odaklı — böyle de olur, şöyle de olur demiyor.</p>
+        <div class="rev-footer">
+          <div class="rev-av">K</div>
+          <div>
+            <div class="rev-name">Koray Saka</div>
+            <div class="rev-date">4 ay önce</div>
+          </div>
+          <span class="guide-badge">Yerel Rehber</span>
+        </div>
+      </div>
+
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Uğur kardeşim güzel bir insan. Dediği saatte geldi, işçiliği on numara. Uzun zamandır çözemediğimiz sorunu hemen bulup çözdü. Herkese tavsiye edebilirim.</p>
+        <div class="rev-footer">
+          <div class="rev-av">M</div>
+          <div>
+            <div class="rev-name">Mehmet Candan</div>
+            <div class="rev-date">Bir yıl önce</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rev">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">Helal olsun — güvenilir, işinin ehli, efendi bir insan. Uğur kardeşim eline sağlık. Fiyat performans süper: başkaları 5000 TL istedi, 500 TL'ye bitti.</p>
+        <div class="rev-footer">
+          <div class="rev-av">V</div>
+          <div>
+            <div class="rev-name">Veysel Ayan</div>
+            <div class="rev-date">Bir yıl önce</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UGUR SECTION -->
+<section class="ugur-section">
+  <div class="ugur-left">
+    <div class="sec-eyebrow">Neden Uğur Usta?</div>
+    <div class="sec-title">DÜRÜST FİYAT.<br>KESİN ÇÖZÜM.</div>
+
+    <ul class="feature-list">
+      <li class="feat-item">
+        <div class="feat-ico">🎯</div>
+        <div>
+          <h4>Çözüm Odaklı</h4>
+          <p>Baktığı gibi anlar, doğrudan çözüme geçer. Lafı uzatmaz, zaman kaybettirmez.</p>
+        </div>
+      </li>
+      <li class="feat-item">
+        <div class="feat-ico">💰</div>
+        <div>
+          <h4>Dürüst Fiyat</h4>
+          <p>Başkaları 5000 TL isterken 500 TL'ye bitiren bir usta. Fahiş fiyat yok.</p>
+        </div>
+      </li>
+      <li class="feat-item">
+        <div class="feat-ico">🤝</div>
+        <div>
+          <h4>Güvenilir & Efendi</h4>
+          <p>Dediği saatte gelir. Müşteri memnuniyeti her şeyin önünde.</p>
+        </div>
+      </li>
+      <li class="feat-item">
+        <div class="feat-ico">📍</div>
+        <div>
+          <h4>Manisa Merkezli</h4>
+          <p>Muradiye, Mesir Sk. No:35, Yunusemre / Manisa. Tüm ilçelere hizmet.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="ugur-right">
+    <div class="quote-tag">Öne Çıkan Yorum</div>
+    <p class="quote-text">"Başkaları 5000 TL fiyat çektiler, bu 500 TL'ye bitirdi. Helal olsun — güvenilir, işinin ehli, efendi bir insan."</p>
+    <p class="quote-by">— Veysel Ayan, Google Yorumu</p>
+
+    <div class="price-highlight">
+      <div class="ph-label">Fiyat Performans</div>
+      <div class="ph-text">10'DA 10<br>MÜŞTERİ MEMNUNİYETİ</div>
+      <div class="ph-sub">Her yorumda 5 yıldız — sıfır olumsuz geri bildirim</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>SORUNUNUZ MU VAR?<br>HEMEN ÇÖZELIM.</h2>
+  <p>WhatsApp'tan mesaj gönderin. Uğur Usta en kısa sürede size dönecek.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/905532260820?text=Merhaba%20Muradiye%20Tesisat%2C%20tesisat%20konusunda%20yard%C4%B1m%20almak%20istiyorum." target="_blank" class="cta-wa">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp'tan Mesaj Gönder
+    </a>
+    <a href="tel:+905532260820" class="cta-call">📞 +90 553 226 08 20</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">MURADİYE <span>TESİSAT</span></div>
+      <p class="f-desc">Manisa Yunusemre'de Uğur Usta öncülüğünde dürüst, hızlı ve kalıcı tesisat hizmeti. 5.0 tam puanla müşterilerinin güvendiği usta.</p>
+    </div>
+    <div class="f-col">
+      <h5>Hizmetler</h5>
+      <a href="#hizmetler">Su Kaçağı Tespiti</a>
+      <a href="#hizmetler">Banyo Tesisatı</a>
+      <a href="#hizmetler">Klozet & Rezervuar</a>
+      <a href="#hizmetler">Kombi & Kalorifer</a>
+      <a href="#hizmetler">Mutfak Tesisatı</a>
+    </div>
+    <div class="f-col">
+      <h5>İletişim</h5>
+      <a href="tel:+905532260820">+90 553 226 08 20</a>
+      <a href="https://wa.me/905532260820" target="_blank">WhatsApp</a>
+      <p>Muradiye, Mesir Sk. No:35</p>
+      <p>45140 Yunusemre / Manisa</p>
+      <p>Pzt–Cmt: 09:00–21:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Muradiye Tesisat · Tüm hakları saklıdır.</span>
+    <span>Yunusemre · Manisa</span>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/905532260820?text=Merhaba%20Muradiye%20Tesisat%2C%20tesisat%20konusunda%20yard%C4%B1m%20almak%20istiyorum." target="_blank" class="float-wa">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>
